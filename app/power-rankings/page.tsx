@@ -13,7 +13,7 @@ export default async function PowerRankingsPage() {
         <div className="data-table rankings-table">
           <div className="table-row table-head"><span>Rank</span><span>Team</span><span>League</span><span>Record</span><span>PF</span><span>Power</span></div>
           {ranked.map((team) => (
-            <div className="table-row" key={`${team.leagueId}-${team.id}`}>
+            <div className="table-row power-row" key={`${team.leagueId}-${team.id}`}>
               <span className="rank-number">#{team.rank}</span>
               <span className="team-cell"><TeamLogo src={team.logo} name={team.abbrev} size={38}/><span><strong>{team.name}</strong><small>{team.manager}</small></span></span>
               <span>{team.leagueName}</span>

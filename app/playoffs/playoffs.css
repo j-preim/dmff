@@ -1,7 +1,7 @@
 .playoffs-page .page-title{margin-bottom:34px}
 .playoff-brackets{display:grid;gap:32px}
 .bracket-league{background:linear-gradient(145deg,rgba(19,35,51,.95),rgba(8,16,24,.95));border:1px solid var(--border);border-radius:9px;padding:24px}
-.bracket-heading h2,.faceoff-finale h2{font-family:var(--display);text-transform:uppercase;margin:0;font-size:clamp(1.2rem,2.8vw,1.9rem)}
+.bracket-heading h2,.faceoff-finale h2{font-family:var(--display);text-transform:uppercase;margin:0;font-size:clamp(1.2rem,2.8vw,1.8rem)}
 .bracket-heading p{color:var(--dm-ice-1);margin:10px 0 22px;font-size:.9rem}
 .bracket-scroll{overflow-x:auto;padding-bottom:8px}
 .bracket-columns{display:grid;grid-template-columns:repeat(3,minmax(255px,1fr));gap:22px;min-width:805px}

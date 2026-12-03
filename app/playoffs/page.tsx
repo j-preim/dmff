@@ -60,7 +60,7 @@ function LeagueBracket({ league, number }: { league: FantasyLeague; number: numb
       <div className="bracket-heading">
         <span className="eyebrow">League {number} · Six-team playoff picture</span>
         <h2>{league.name}</h2>
-        <p>Current projected seeding based on win percentage, then points scored. Seeds 1 and 2 receive a first-round bye.</p>
+        <p></p>
       </div>
       {teams.length < 6 ? (
         <div className="empty-state">
@@ -102,7 +102,7 @@ export default async function PlayoffsPage() {
       <div className="page-title">
         <span className="eyebrow">2026 season · Road to the Faceoff</span>
         <h1>Playoff Bracket</h1>
-        <p>Six teams from each league. Two league champions. One ultimate Digital Mass Fantasy Faceoff.</p>
+        <p>Current projected seeding based on win percentage, then points scored. Seeds 1 and 2 receive a first-round bye.</p>
       </div>
       <div className="playoff-brackets">
         {leagues.map((league, i) => <LeagueBracket key={league.id} league={league} number={i + 1} />)}

@@ -145,7 +145,7 @@ export default async function RostersPage() {
                                 {` · ${player.proTeam}`}
                               </small>
                             </span>
-                            <span className="player-points">
+                            <span className="player-rank">
                               {player.positionRank
                                 ? `${player.position}${player.positionRank}`
                                 : "—"}
@@ -216,7 +216,7 @@ export default async function RostersPage() {
                                       {` · ${player.proTeam}`}
                                     </small>
                                   </span>
-                                  <span className="player-points">
+                                  <span className="player-rank">
                                     {player.positionRank
                                       ? `${player.position}${player.positionRank}`
                                       : "—"}

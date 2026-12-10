@@ -12,7 +12,7 @@ export function ChampionRoad({ leagues }: { leagues: FantasyLeague[] }) {
     <section className="preview-panel road-panel">
        <div className="power-strip-head">
       <div className="preview-panel-title">Road to the Faceoff</div>
-      <Link href="/power-rankings">View full playoff bracket →</Link>
+      <Link href="/playoffs">View full playoff bracket →</Link>
     </div>
       <div className="road-grid">
         <div className="road-side">

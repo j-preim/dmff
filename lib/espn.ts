@@ -1,5 +1,5 @@
 import "server-only";
-import type { FantasyLeague, FantasyTeam, Player } from "./types";
+import type { FantasyLeague, FantasyTeam, Player, PlayoffMatchup } from "./types";
 import { getDemoLeagues } from "./demo";
 
 const POSITION: Record<number, string> = {
@@ -143,6 +143,29 @@ function normalizeRoster(entries: any[] | undefined): Player[] {
   });
 }
 
+function normalizePlayoffMatchups(raw: any): PlayoffMatchup[] {
+  const regularSeasonEnd = n(raw?.settings?.scheduleSettings?.matchupPeriodCount);
+  const schedule = Array.isArray(raw?.schedule) ? raw.schedule : [];
+  return schedule.flatMap((game: any): PlayoffMatchup[] => {
+    const period = n(game?.matchupPeriodId);
+    const homeId = n(game?.home?.teamId);
+    const awayId = n(game?.away?.teamId);
+    if (!period || period <= regularSeasonEnd || !homeId || !awayId) return [];
+    const homePoints = typeof game.home?.totalPoints === "number" ? game.home.totalPoints : undefined;
+    const awayPoints = typeof game.away?.totalPoints === "number" ? game.away.totalPoints : undefined;
+    const winnerTeamId = game.winner === "HOME" ? homeId : game.winner === "AWAY" ? awayId : undefined;
+    return [{
+      matchupPeriodId: period,
+      homeTeamId: homeId,
+      awayTeamId: awayId,
+      homePoints,
+      awayPoints,
+      winnerTeamId,
+      playoffTierType: game.playoffTierType
+    }];
+  });
+}
+
 function normalizeLeague(raw: any, leagueId: string, season: number): FantasyLeague {
   const memberMap = new Map<string, any>((raw?.members ?? []).map((m: any) => [String(m.id), m]));
   const leagueName = raw?.settings?.name || `ESPN League ${leagueId}`;
@@ -186,13 +209,14 @@ function normalizeLeague(raw: any, leagueId: string, season: number): FantasyLea
     regularSeasonMatchupCount: n(raw?.settings?.scheduleSettings?.matchupPeriodCount) || undefined,
     playoffTeamCount: n(raw?.settings?.scheduleSettings?.playoffTeamCount) || undefined,
     teams,
+    playoffMatchups: normalizePlayoffMatchups(raw),
     source: "espn"
   };
 }
 
 async function fetchLeague(leagueId: string, season: number): Promise<FantasyLeague> {
   const url = new URL(`https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${season}/segments/0/leagues/${leagueId}`);
-  ["mTeam", "mRoster", "mStandings", "mSettings"].forEach((view) => url.searchParams.append("view", view));
+  ["mTeam", "mRoster", "mStandings", "mSettings", "mMatchup"].forEach((view) => url.searchParams.append("view", view));
 
   const headers: Record<string, string> = { Accept: "application/json" };
   const swid = process.env.ESPN_SWID;

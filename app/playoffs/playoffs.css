@@ -31,3 +31,11 @@
 @media(max-width:600px){.bracket-league{padding:15px}.faceoff-finale{padding:22px 12px}.faceoff-contenders{gap:9px}.faceoff-contender{padding:15px 8px}}
 
 .bracket-round h3 .bracket-week{display:block;color:var(--dm-ice-2);font-size:.67rem;margin-top:7px;letter-spacing:.06em}
+
+/* Playoff result states (Digital Mass palette). */
+.bracket-match-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bracket-status{font-family:var(--display);font-size:.58rem;color:#00A878;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.bracket-score{margin-left:auto;font-family:var(--display);font-size:.77rem;color:#E1E9EB;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bracket-team-winner .bracket-score,.bracket-team-winner .bracket-team-info strong,.bracket-win-mark{color:#5FB709}
+.bracket-team-loser .bracket-team-info strong,.bracket-team-loser .bracket-score{color:#CDDBDE}
+.bracket-team-info{flex:1;min-width:0}

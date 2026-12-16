@@ -47,15 +47,6 @@ function findGame(
   );
 }
 
-function gameWithTeam(league: FantasyLeague, period: number | undefined, team?: FantasyTeam) {
-  if (!team || period === undefined) return undefined;
-  return league.playoffMatchups?.find((game) =>
-    game.matchupPeriodId === period &&
-    isChampionshipTier(game) &&
-    (game.homeTeamId === team.id || game.awayTeamId === team.id)
-  );
-}
-
 function slot(team: FantasyTeam | undefined, seeds: FantasyTeam[], label: string): Slot {
   return { team, seed: team ? seeds.findIndex((candidate) => candidate.id === team.id) + 1 : undefined, label };
 }
@@ -90,7 +81,7 @@ function MatchTeam({ slot: entrant, matchup }: { slot: Slot; matchup?: PlayoffMa
 
 function Match({ game }: { game: BracketGame }) {
   const confirmed = !!game.matchup?.winnerTeamId;
-  const hasScore = game.matchup?.homePoints !== undefined || game.matchup?.awayPoints !== undefined;
+  const hasScore = (game.matchup?.homePoints ?? 0) > 0 || (game.matchup?.awayPoints ?? 0) > 0;
   return (
     <div className="bracket-match">
       <div className="bracket-match-title">
@@ -135,8 +126,6 @@ function createBracket(league: FantasyLeague) {
     matchup: findGame(league, firstPeriod, seed(3), seed(6))
   };
 
-  const semiA = gameWithTeam(league, semiPeriod, seed(1));
-  const semiB = gameWithTeam(league, semiPeriod, seed(2));
   const entrantC = winnerOf(a);
   const entrantD = winnerOf(b);
   const c: BracketGame = {

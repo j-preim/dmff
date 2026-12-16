@@ -35,6 +35,16 @@ export type FantasyTeam = {
   roster: Player[];
 };
 
+export type PlayoffMatchup = {
+  matchupPeriodId: number;
+  homeTeamId: number;
+  awayTeamId: number;
+  homePoints?: number;
+  awayPoints?: number;
+  winnerTeamId?: number;
+  playoffTierType?: string;
+};
+
 export type FantasyLeague = {
   id: string;
   name: string;
@@ -44,6 +54,7 @@ export type FantasyLeague = {
   regularSeasonMatchupCount?: number;
   playoffTeamCount?: number;
   teams: FantasyTeam[];
+  playoffMatchups?: PlayoffMatchup[];
   source: "espn" | "demo" | "unavailable";
   error?: string;
 };

@@ -60,16 +60,6 @@ function slot(team: FantasyTeam | undefined, seeds: FantasyTeam[], label: string
   return { team, seed: team ? seeds.findIndex((candidate) => candidate.id === team.id) + 1 : undefined, label };
 }
 
-function matchupOpponent(
-  league: FantasyLeague,
-  matchup: PlayoffMatchup | undefined,
-  known: FantasyTeam | undefined
-): FantasyTeam | undefined {
-  if (!matchup || !known) return undefined;
-  const otherId = matchup.homeTeamId === known.id ? matchup.awayTeamId : matchup.homeTeamId;
-  return league.teams.find((team) => team.id === otherId);
-}
-
 function scoreFor(matchup: PlayoffMatchup | undefined, team?: FantasyTeam): number | undefined {
   if (!matchup || !team) return undefined;
   if (matchup.homeTeamId === team.id) return matchup.homePoints;
@@ -125,10 +115,14 @@ function createBracket(league: FantasyLeague) {
       .map((game) => game.matchupPeriodId)
   )].sort((a, b) => a - b);
   // ESPN matchup periods determine rounds, not a fixed NFL week assumption.
-  const startPeriod = league.regularSeasonMatchupCount !== undefined
-    ? league.regularSeasonMatchupCount + 1
-    : undefined;
-  const firstPeriod = startPeriod ?? playoffPeriods[0];
+  const firstPeriod = playoffPeriods.find((period) =>
+    (league.playoffMatchups ?? []).some((game) => game.matchupPeriodId === period &&
+      ([seed(4)?.id, seed(5)?.id].includes(game.homeTeamId) &&
+       [seed(4)?.id, seed(5)?.id].includes(game.awayTeamId) ||
+       [seed(3)?.id, seed(6)?.id].includes(game.homeTeamId) &&
+       [seed(3)?.id, seed(6)?.id].includes(game.awayTeamId))
+  ) ?? playoffPeriods[0] ?? (league.regularSeasonMatchupCount !== undefined
+    ? league.regularSeasonMatchupCount + 1 : undefined);
   const semiPeriod = firstPeriod !== undefined ? firstPeriod + 1 : undefined;
   const finalPeriod = firstPeriod !== undefined ? firstPeriod + 2 : undefined;
 
@@ -143,8 +137,8 @@ function createBracket(league: FantasyLeague) {
 
   const semiA = gameWithTeam(league, semiPeriod, seed(1));
   const semiB = gameWithTeam(league, semiPeriod, seed(2));
-  const entrantC = matchupOpponent(league, semiA, seed(1)) ?? winnerOf(a);
-  const entrantD = matchupOpponent(league, semiB, seed(2)) ?? winnerOf(b);
+  const entrantC = winnerOf(a);
+  const entrantD = winnerOf(b);
   const c: BracketGame = {
     title: "Game C", top: slot(seed(1), seeds, "Seed 1"), bottom: slot(entrantC, seeds, "Winner of Game A"),
     matchup: findGame(league, semiPeriod, seed(1), entrantC), note: "#1 seed: bye"
@@ -154,19 +148,8 @@ function createBracket(league: FantasyLeague) {
     matchup: findGame(league, semiPeriod, seed(2), entrantD), note: "#2 seed: bye"
   };
 
-  const finalGames = (league.playoffMatchups ?? []).filter((game) =>
-    game.matchupPeriodId === finalPeriod && isChampionshipTier(game)
-  );
-  const winners = [winnerOf(c), winnerOf(d)];
-  const finalMatch = finalGames.find((game) =>
-    winners.every((winner) => !winner || game.homeTeamId === winner.id || game.awayTeamId === winner.id)
-  );
-  const knownFinalists = finalMatch
-    ? [league.teams.find((team) => team.id === finalMatch.homeTeamId),
-       league.teams.find((team) => team.id === finalMatch.awayTeamId)]
-    : [];
-  const finalist1 = winners[0] ?? knownFinalists[0];
-  const finalist2 = winners[1] ?? knownFinalists.find((team) => team?.id !== finalist1?.id);
+  const finalist1 = winnerOf(c);
+  const finalist2 = winnerOf(d);
   const final: BracketGame = {
     title: "League final",
     top: slot(finalist1, seeds, "Winner of Game C"),

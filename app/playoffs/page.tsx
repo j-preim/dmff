@@ -113,7 +113,7 @@ function createBracket(league: FantasyLeague) {
        [seed(3)?.id, seed(6)?.id].includes(game.homeTeamId) &&
        [seed(3)?.id, seed(6)?.id].includes(game.awayTeamId))
   ) ?? playoffPeriods[0] ?? (league.regularSeasonMatchupCount !== undefined
-    ? league.regularSeasonMatchupCount + 1 : undefined);
+    ? league.regularSeasonMatchupCount + 1 : undefined));
   const semiPeriod = firstPeriod !== undefined ? firstPeriod + 1 : undefined;
   const finalPeriod = firstPeriod !== undefined ? firstPeriod + 2 : undefined;
 

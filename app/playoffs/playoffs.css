@@ -36,6 +36,6 @@
 .bracket-match-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bracket-status{font-family:var(--display);font-size:.58rem;color:#00A878;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .bracket-score{margin-left:auto;font-family:var(--display);font-size:.77rem;color:#E1E9EB;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bracket-team-winner .bracket-score,.bracket-team-winner .bracket-team-info strong,.bracket-win-mark{color:#5FB709}
+.bracket-team-winner .bracket-score,.bracket-team-winner .bracket-team-info strong,.bracket-win-mark{color:#00A878}
 .bracket-team-loser .bracket-team-info strong,.bracket-team-loser .bracket-score{color:#CDDBDE}
 .bracket-team-info{flex:1;min-width:0}
